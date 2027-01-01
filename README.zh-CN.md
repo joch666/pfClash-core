@@ -39,7 +39,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 Get-FileHash freebsd-pf/scratch/mihomo-pf
 ```
 
-实测未压缩可执行文件的 SHA-256 为 `1c238cc11956e003fee327539ea8785bd4be710d41e374885526909e708ed91d`。下载归档后先对照发布页的 `SHA256SUMS` 核对归档校验值。也可以直接将发布包内的可执行文件解压到 `freebsd-pf/scratch/mihomo-pf`。
+实测未压缩可执行文件的 SHA-256 为 `1c238cc11956e003fee327539ea8785bd4be710d41e374885526909e708ed91d`。下载归档后先对照发布页的 `SHA256SUMS` 核对归档校验值。也可以直接将发布包内的 `pfclash-core` 可执行文件解压到 `freebsd-pf/scratch/mihomo-pf`。
 
 复现需要 Python 3.10、支持 ISO 的 bsdtar（命令名为 `tar`）、QEMU 和官方 FreeBSD 14.4 amd64 bootonly ISO。将 `qemu-system-x86_64.exe`、配套 DLL 和 `share` 目录放到 `freebsd-pf/scratch/qemu/`，将 ISO 放到 `freebsd-pf/`。请使用新的临时目录。脚本会核对原始 ISO 的 SHA-256，在私有副本中启动无外部网络接口的来宾系统。
 
@@ -52,6 +52,6 @@ python run.py FreeBSD-14.4-RELEASE-amd64-bootonly.iso
 
 ## 来源和许可
 
-`freebsd-pf` 分支源自[上游提交 d3dadab](https://github.com/MetaCubeX/mihomo/commit/d3dadabf36a8bc9b957f3b023e2b41d47cc17cd0)。发布页的独立补丁仅用于未修改的对应上游版本。上游功能和致谢见[原始 README](README.upstream.md)。
+`freebsd-pf` 分支源自[上游提交 d3dadab](https://github.com/MetaCubeX/mihomo/commit/d3dadabf36a8bc9b957f3b023e2b41d47cc17cd0)。导入的源码快照未包含上游 GitHub Actions 工作流。发布页的独立补丁仅用于未修改的对应上游版本。上游功能和致谢见[原始 README](README.upstream.md)。
 
 本项目由社区独立维护，新增的 PF 代码和测试脚本按 [GPL-3.0-only](LICENSE) 发布，保留上游和第三方声明。内核接口参见 FreeBSD 的 [PF 结构定义](https://github.com/freebsd/freebsd-src/blob/releng/14.4/sys/net/pfvar.h) 和 [ioctl 实现](https://github.com/freebsd/freebsd-src/blob/releng/14.4/sys/netpfil/pf/pf_ioctl.c)。
