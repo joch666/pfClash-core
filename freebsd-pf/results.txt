@@ -1,0 +1,51 @@
+FreeBSD 14.4-RELEASE
+lo0: link state changed to UP
+epair0a
+epair0a: link state changed to UP
+epair0b: link state changed to UP
+epair1a: link state changed to UP
+epair1b: link state changed to UP
+epair1a
+epair2a: link state changed to UP
+epair2b: link state changed to UP
+epair2a
+add net default: gateway 192.168.7.1
+add net default: gateway 8.0.0.1
+add net default: gateway 192.168.8.1
+pf enabled
+rdr on epair0a inet proto tcp from 192.168.7.0/24 to 8.0.0.2 -> 127.0.0.1 port 17893
+rdr on epair0a inet proto udp from 192.168.7.0/24 to 8.0.0.2 -> 127.0.0.1 port 17893
+rdr on epair2a inet proto tcp from 192.168.8.0/24 to 8.0.0.2 -> 127.0.0.1 port 17893
+rdr on epair2a inet proto udp from 192.168.8.0/24 to 8.0.0.2 -> 127.0.0.1 port 17893
+USER   PID COMMAND
+nobody  57 /tmp/mihomo-pf -d /tmp/home
+nobody   mihomo-pf     57 5   tcp4      127.0.0.1:17893       *:*
+nobody   mihomo-pf     57 6   udp4      127.0.0.1:17893       *:*
+TEST_BEGIN
+TCP_RESPONSE
+UDP_RESPONSE
+TCP_DATA
+UDP_DATA
+time="2027-01-01T14:53:33.847197299Z" level=info msg="[TCP] 192.168.7.2:31596 --> 8.0.0.2:8888 match SrcIPCIDR(192.168.7.2/32) using DIRECT"
+TCP_OK
+time="2027-01-01T14:53:36.993598299Z" level=info msg="[UDP] 192.168.7.2:35790 --> 8.0.0.2:8889 match SrcIPCIDR(192.168.7.2/32) using DIRECT"
+UDP_OK
+time="2027-01-01T14:53:41.218962499Z" level=info msg="[TCP] 192.168.8.2:41712 --> 8.0.0.2:8888 match SrcIPCIDR(192.168.8.2/32) using REJECT"
+time="2027-01-01T14:53:41.251031199Z" level=info msg="[UDP] 192.168.8.2:59435 --> 8.0.0.2:8889 match SrcIPCIDR(192.168.8.2/32) using REJECT"
+SOURCE_REJECT_OK
+time="2027-01-01T14:53:30.947037199Z" level=info msg="Start initial configuration in progress"
+time="2027-01-01T14:53:30.966928499Z" level=info msg="Geodata Loader mode: memconservative"
+time="2027-01-01T14:53:30.967984099Z" level=info msg="Geosite Matcher implementation: succinct"
+time="2027-01-01T14:53:30.982342199Z" level=info msg="Initial configuration complete, total time: 23ms"
+time="2027-01-01T14:53:31.703772899Z" level=info msg="Sniffer is closed"
+time="2027-01-01T14:53:31.735246099Z" level=info msg="Redirect proxy listening at: 127.0.0.1:17893"
+time="2027-01-01T14:53:31.744379999Z" level=info msg="Start initial compatible provider default"
+time="2027-01-01T14:53:33.847197299Z" level=info msg="[TCP] 192.168.7.2:31596 --> 8.0.0.2:8888 match SrcIPCIDR(192.168.7.2/32) using DIRECT"
+time="2027-01-01T14:53:36.993598299Z" level=info msg="[UDP] 192.168.7.2:35790 --> 8.0.0.2:8889 match SrcIPCIDR(192.168.7.2/32) using DIRECT"
+time="2027-01-01T14:53:41.218962499Z" level=info msg="[TCP] 192.168.8.2:41712 --> 8.0.0.2:8888 match SrcIPCIDR(192.168.8.2/32) using REJECT"
+time="2027-01-01T14:53:41.251031199Z" level=info msg="[UDP] 192.168.8.2:59435 --> 8.0.0.2:8889 match SrcIPCIDR(192.168.8.2/32) using REJECT"
+all tcp 127.0.0.1:17893 (8.0.0.2:8888) <- 192.168.7.2:31596       FIN_WAIT_2:FIN_WAIT_2
+all udp 127.0.0.1:17893 (8.0.0.2:8889) <- 192.168.7.2:35790       SINGLE:MULTIPLE
+all tcp 127.0.0.1:17893 (8.0.0.2:8888) <- 192.168.8.2:41712       FIN_WAIT_2:FIN_WAIT_2
+all udp 127.0.0.1:17893 (8.0.0.2:8889) <- 192.168.8.2:59435       NO_TRAFFIC:SINGLE
+GUEST_STATUS=0
