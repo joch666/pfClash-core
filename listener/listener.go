@@ -3,6 +3,7 @@ package listener
 import (
 	"fmt"
 	"net"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -34,7 +35,7 @@ var (
 	socksUDPListener    *socks.UDPListener
 	httpListener        *http.Listener
 	redirListener       *redir.Listener
-	redirUDPListener    *tproxy.UDPListener
+	redirUDPListener    *redir.UDPListener
 	tproxyListener      *tproxy.Listener
 	tproxyUDPListener   *tproxy.UDPListener
 	mixedListener       *mixed.Listener
@@ -235,8 +236,13 @@ func ReCreateRedir(port int, tunnel C.Tunnel) {
 		return
 	}
 
-	redirUDPListener, err = tproxy.NewUDP(addr, tunnel)
+	redirUDPListener, err = redir.NewUDP(addr, tunnel)
 	if err != nil {
+		if runtime.GOOS == "freebsd" {
+			redirListener.Close()
+			redirListener = nil
+			return
+		}
 		log.Warnln("Failed to start Redir UDP Listener: %s", err)
 	}
 
